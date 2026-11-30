@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essays — Sai Karnati</title>
+  <meta name="description" content="Essays, essays, and notes on systems engineering, computing history, and philosophy by Sai Karnati.">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <script src="js/site.js"></script>
+  <script src="data/essays.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="site-title"><a href="index.html">Sai Karnati</a></div>
+        <button id="theme-toggle" class="theme-toggle">[ Dark Mode ]</button>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="essays.html" class="active">Essays</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Category Filter Bar: All, Tech, Literature, Ideas -->
+    <div class="essays-filter-bar">
+      <button class="essay-filter-btn active" data-filter="all">All</button>
+      <span class="filter-sep">/</span>
+      <button class="essay-filter-btn" data-filter="tech">Tech</button>
+      <span class="filter-sep">/</span>
+      <button class="essay-filter-btn" data-filter="literature">Literature</button>
+      <span class="filter-sep">/</span>
+      <button class="essay-filter-btn" data-filter="ideas">Ideas</button>
+    </div>
+
+    <ul id="essays-stream" class="writing-list">
+      <!-- Populated dynamically via data/essays.json -->
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sai Karnati &copy; 2026</span>
+      <span>skarnati.dev</span>
+    </div>
+  </footer>
+
+  <script>
+    async function loadEssays() {
+      const stream = document.getElementById("essays-stream");
+      let essays = null;
+
+      // 1. Try fetching data/essays.json
+      try {
+        essays = await fetchJSON("data/essays.json");
+      } catch (err) {
+        // Fallback to window.ESSAYS_DATA if on file:// protocol
+        if (window.ESSAYS_DATA) {
+          essays = window.ESSAYS_DATA;
+        }
+      }
+
+      if (essays && stream) {
+        stream.innerHTML = essays.map(essay => `
+          <li class="writing-item" data-category="${essay.category}">
+            <div class="writing-item-head">
+              <a href="article.html?slug=${essay.slug}" class="writing-title">
+                ${essay.title}
+              </a>
+              <span class="writing-date">${essay.date}</span>
+            </div>
+            <p class="writing-synopsis">
+              ${essay.summary}
+            </p>
+            <div class="writing-meta">${essay.category}</div>
+          </li>
+        `).join("");
+      }
+
+      setupFilter();
+    }
+
+    function setupFilter() {
+      const filterBtns = document.querySelectorAll(".essay-filter-btn");
+      const items = document.querySelectorAll("#essays-stream .writing-item");
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+          items.forEach(item => {
+            if (filter === "all" || item.getAttribute("data-category") === filter) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", loadEssays);
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essay — Sai Karnati</title>
+  <meta name="description" content="Writings on computer systems, software craft, and programming languages by Sai Karnati.">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <script src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="site-title"><a href="index.html">Sai Karnati</a></div>
+        <button id="theme-toggle" class="theme-toggle">[ Dark Mode ]</button>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="essays.html" class="active">Essays</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="article-container">
+      <a href="essays.html" id="back-link" class="back-link">← Back to Essays</a>
+      
+      <header class="article-header">
+        <h1 id="article-title">Loading...</h1>
+        <div id="article-meta" class="article-meta-line"></div>
+      </header>
+
+      <article id="article-body" class="article-content">
+        <!-- Rendered from Markdown -->
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sai Karnati &copy; 2026</span>
+      <span>skarnati.dev</span>
+    </div>
+  </footer>
+
+  <script>
+    const ESSAYS_DATA = {
+      "optimism-in-america": { title: "Optimism in America", date: "Jul 2026", file: "articles/essays/optimism-in-america.md" },
+      "a-dumbbell-approach-to-work": { title: "A Dumbbell Approach To Work", date: "Jun 2026", file: "articles/essays/a-dumbbell-approach-to-work.md" },
+      "stoner-and-the-work-of-becoming-a": { title: "Stoner and the Work of Becoming a Person", date: "Jun 2026", file: "articles/essays/stoner-and-the-work-of-becoming-a.md" },
+      "ivy-style-for-today": { title: "Ivy Style for Today", date: "May 2026", file: "articles/essays/ivy-style-for-today.md" },
+      "an-unorthodox-solution-to-the-nbas": { title: "An Unorthodox Solution to the NBA's Tanking Problem", date: "Apr 2026", file: "articles/essays/an-unorthodox-solution-to-the-nbas.md" },
+      "what-is-the-liberal-arts": { title: "What is the Liberal Arts?", date: "Mar 2026", file: "articles/essays/what-is-the-liberal-arts.md" },
+      "man-and-machine": { title: "Man and Machine", date: "Feb 2026", file: "articles/essays/man-and-machine.md" }
+    };
+
+    async function loadArticle() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+
+      if (!slug) {
+        document.getElementById("article-title").textContent = "Essay not specified";
+        document.getElementById("article-body").innerHTML = `<p>Please select an essay from the <a href="essays.html">essays</a> page.</p>`;
+        return;
+      }
+
+      let item = ESSAYS_DATA[slug];
+
+      if (!item) {
+        try {
+          const items = await fetchJSON("data/essays.json");
+          item = items.find(i => i.slug === slug);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      if (!item) {
+        document.getElementById("article-title").textContent = "Essay Not Found";
+        document.getElementById("article-body").innerHTML = `<p>Could not find an essay with slug <code>${slug}</code>.</p>`;
+        return;
+      }
+
+      document.title = `${item.title} — Sai Karnati`;
+      document.getElementById("article-title").textContent = item.title;
+      document.getElementById("article-meta").textContent = item.date;
+
+      try {
+        const res = await fetch(item.file);
+        if (!res.ok) throw new Error("Could not fetch essay Markdown file");
+        const md = await res.text();
+        
+        // Remove leading # Title if already in the markdown so it's not duplicate with the header
+        const cleanMd = md.replace(/^#[ \t].*\n/, "").trim();
+        document.getElementById("article-body").innerHTML = parseMarkdown(cleanMd);
+      } catch (err) {
+        console.error("Error loading essay:", err);
+        document.getElementById("article-body").innerHTML = `<p style="color: var(--text-muted);">Failed to load essay content.</p>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadArticle);
+  </script>
+</body>
+</html>

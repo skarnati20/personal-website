@@ -1,0 +1,30 @@
+[
+  {
+    "id": "man-numeric",
+    "company": "Man Numeric",
+    "role": "Quantitative Developer",
+    "dates": "April 2026 – Present",
+    "img_path": "images/company-images/man-numeric-vector-logo.png"
+  },
+  {
+    "id": "spar",
+    "company": "Supervised Program for Alignment Research (SPAR)",
+    "role": "Research Fellow",
+    "dates": "September 2026 – Present",
+    "img_path": "images/company-images/spar_research_logo.jpeg"
+  },
+  {
+    "id": "cognex-developer",
+    "company": "Cognex Corporation",
+    "role": "Software Developer",
+    "dates": "June 2024 – March 2026",
+    "img_path": "images/company-images/cognex-logo.png"
+  },
+  {
+    "id": "cognex-intern",
+    "company": "Cognex Corporation",
+    "role": "Software Development Intern",
+    "dates": "June 2023 – August 2023",
+    "img_path": "images/company-images/cognex-logo.png"
+  }
+]

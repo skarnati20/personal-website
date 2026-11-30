@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading — Sai Karnati</title>
+  <meta name="description" content="Reading notebook and reflections by Sai Karnati.">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <script src="js/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="site-title"><a href="index.html">Sai Karnati</a></div>
+        <button id="theme-toggle" class="theme-toggle">[ Dark Mode ]</button>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="essays.html">Essays</a>
+        <a href="reading.html" class="active">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Next Up -->
+    <section class="reading-section">
+      <h2>Next Up</h2>
+      <div class="reading-gallery">
+        <button class="book-item" data-id="biggest-game-in-town" aria-label="The Biggest Game in Town by Al Alvarez">
+          <img src="images/reading/biggest-game-in-town.jpg" alt="The Biggest Game in Town" loading="lazy">
+        </button>
+        <button class="book-item" data-id="rise-and-fall-american-growth" aria-label="The Rise and Fall of American Growth by Robert J. Gordon">
+          <img src="images/reading/rise-and-fall-american-growth.jpg" alt="The Rise and Fall of American Growth" loading="lazy">
+        </button>
+        <button class="book-item" data-id="childe-harold" aria-label="Child Harold’s Pilgrimage by Lord Byron">
+          <img src="images/reading/childe-harold.jpg" alt="Child Harold’s Pilgrimage" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Currently Reading -->
+    <section class="reading-section" style="margin-top: 3.5rem;">
+      <h2>Currently Reading</h2>
+      <div class="reading-gallery">
+        <button class="book-item" data-id="ben-franklin" aria-label="The Autobiography of Benjamin Franklin">
+          <img src="images/reading/ben-franklin.jpg" alt="The Autobiography of Benjamin Franklin" loading="lazy">
+        </button>
+        <button class="book-item" data-id="da-vinci" aria-label="Da Vinci by Walter Isaacson">
+          <img src="images/reading/da-vinci.jpg" alt="Da Vinci" loading="lazy">
+        </button>
+        <button class="book-item" data-id="american-pastoral" aria-label="American Pastoral by Philip Roth">
+          <img src="images/reading/american-pastoral.jpg" alt="American Pastoral" loading="lazy">
+        </button>
+        <button class="book-item" data-id="madame-bovary" aria-label="Madame Bovary by Gustave Flaubert">
+          <img src="images/reading/madame-bovary.jpg" alt="Madame Bovary" loading="lazy">
+        </button>
+        <button class="book-item" data-id="bloom-poems" aria-label="Harold Bloom’s Best English Language Poems">
+          <img src="images/reading/bloom-poems.jpg" alt="Harold Bloom’s Best English Language Poems" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Read -->
+    <section class="reading-section" style="margin-top: 3.5rem;">
+      <h2>Read</h2>
+      <div class="reading-gallery">
+        <button class="book-item" data-id="learned-optimism" aria-label="Learned Optimism by Martin Seligman">
+          <img src="images/reading/learned-optimism.jpg" alt="Learned Optimism" loading="lazy">
+        </button>
+        <button class="book-item" data-id="worth-the-risk" aria-label="Worth The Risk by Allison Schrager">
+          <img src="images/reading/worth-the-risk.jpg" alt="Worth The Risk" loading="lazy">
+        </button>
+        <button class="book-item" data-id="revolutionary-road" aria-label="Revolutionary Road by Richard Yates">
+          <img src="images/reading/revolutionary-road.jpg" alt="Revolutionary Road" loading="lazy">
+        </button>
+        <button class="book-item" data-id="man-without-qualities" aria-label="The Man Without Qualities by Robert Musil">
+          <img src="images/reading/man-without-qualities.jpg" alt="The Man Without Qualities" loading="lazy">
+        </button>
+        <button class="book-item" data-id="stoner" aria-label="Stoner by John Williams">
+          <img src="images/reading/stoner.jpg" alt="Stoner" loading="lazy">
+        </button>
+        <button class="book-item" data-id="brave-new-world" aria-label="Brave New World by Aldous Huxley">
+          <img src="images/reading/brave-new-world.jpg" alt="Brave New World" loading="lazy">
+        </button>
+        <button class="book-item" data-id="niccomachean-ethics" aria-label="Niccomachean Ethics by Aristotle">
+          <img src="images/reading/niccomachean-ethics.jpg" alt="Niccomachean Ethics" loading="lazy">
+        </button>
+        <button class="book-item" data-id="paterson" aria-label="Paterson by William Carlos Williams">
+          <img src="images/reading/paterson.jpg" alt="Paterson" loading="lazy">
+        </button>
+        <button class="book-item" data-id="the-moviegoer" aria-label="The Moviegoer by Walker Percy">
+          <img src="images/reading/the-moviegoer.jpg" alt="The Moviegoer" loading="lazy">
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Thoughts / Description Popup Modal -->
+  <div id="book-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h2 id="modal-title" class="modal-book-title"></h2>
+        <button id="modal-close" class="modal-close-btn" aria-label="Close dialog">[ Close ]</button>
+      </div>
+      <div id="modal-author" class="modal-book-author"></div>
+
+      <div class="modal-meta-grid" id="modal-meta-grid">
+        <div>
+          <dt id="modal-date-label">Status / Date:</dt>
+          <dd id="modal-date"></dd>
+        </div>
+      </div>
+
+      <p id="modal-thoughts" class="modal-thoughts-text" style="display: none;"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sai Karnati &copy; 2026</span>
+      <span>skarnati.dev</span>
+    </div>
+  </footer>
+
+  <script>
+    const BOOKS_DATA = {
+      "biggest-game-in-town": {
+        title: "The Biggest Game in Town",
+        author: "Al Alvarez",
+        date: "Next Up",
+        description: ""
+      },
+      "rise-and-fall-american-growth": {
+        title: "The Rise and Fall of American Growth",
+        author: "Robert J. Gordon",
+        date: "Next Up",
+        description: ""
+      },
+      "childe-harold": {
+        title: "Child Harold’s Pilgrimage",
+        author: "Lord Byron",
+        date: "Next Up",
+        description: ""
+      },
+      "ben-franklin": {
+        title: "The Autobiography of Benjamin Franklin",
+        author: "Benjamin Franklin",
+        date: "Started November 2026",
+        description: ""
+      },
+      "da-vinci": {
+        title: "Da Vinci",
+        author: "Walter Isaacson",
+        date: "Started November 2026",
+        description: ""
+      },
+      "american-pastoral": {
+        title: "American Pastoral",
+        author: "Philip Roth",
+        date: "Started November 2026",
+        description: ""
+      },
+      "madame-bovary": {
+        title: "Madame Bovary",
+        author: "Gustave Flaubert",
+        date: "Started October 2026",
+        description: ""
+      },
+      "bloom-poems": {
+        title: "Harold Bloom’s Best English Language Poems",
+        author: "Harold Bloom",
+        date: "Started Feb 2026",
+        description: ""
+      },
+      "learned-optimism": {
+        title: "Learned Optimism",
+        author: "Martin E. P. Seligman",
+        date: "October 2026",
+        description: ""
+      },
+      "worth-the-risk": {
+        title: "Worth The Risk",
+        author: "Allison Schrager",
+        date: "October 2026",
+        description: ""
+      },
+      "revolutionary-road": {
+        title: "Revolutionary Road",
+        author: "Richard Yates",
+        date: "October 2026",
+        description: ""
+      },
+      "man-without-qualities": {
+        title: "The Man Without Qualities",
+        author: "Robert Musil",
+        date: "June 2026",
+        description: ""
+      },
+      "stoner": {
+        title: "Stoner",
+        author: "John Williams",
+        date: "May 2026",
+        description: ""
+      },
+      "brave-new-world": {
+        title: "Brave New World",
+        author: "Aldous Huxley",
+        date: "Jan 2026",
+        description: ""
+      },
+      "niccomachean-ethics": {
+        title: "Niccomachean Ethics",
+        author: "Aristotle",
+        date: "November 2025",
+        description: ""
+      },
+      "paterson": {
+        title: "Paterson",
+        author: "William Carlos Williams",
+        date: "November 2025",
+        description: ""
+      },
+      "the-moviegoer": {
+        title: "The Moviegoer",
+        author: "Walker Percy",
+        date: "June 2025",
+        description: ""
+      }
+    };
+
+    function openBookModal(id) {
+      const book = BOOKS_DATA[id];
+      if (!book) return;
+
+      document.getElementById("modal-title").textContent = book.title;
+      document.getElementById("modal-author").textContent = book.author ? `by ${book.author}` : "";
+      
+      const dateEl = document.getElementById("modal-date");
+      const metaGrid = document.getElementById("modal-meta-grid");
+      if (book.date) {
+        dateEl.textContent = book.date;
+        metaGrid.style.display = "";
+      } else {
+        metaGrid.style.display = "none";
+      }
+
+      const thoughtsEl = document.getElementById("modal-thoughts");
+      if (book.description && book.description.trim()) {
+        thoughtsEl.textContent = book.description;
+        thoughtsEl.style.display = "";
+        metaGrid.style.marginBottom = "1.5rem";
+      } else {
+        thoughtsEl.textContent = "";
+        thoughtsEl.style.display = "none";
+        metaGrid.style.marginBottom = "0";
+      }
+
+      const modal = document.getElementById("book-modal");
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeBookModal() {
+      const modal = document.getElementById("book-modal");
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".book-item").forEach(item => {
+        item.addEventListener("click", () => {
+          openBookModal(item.dataset.id);
+        });
+      });
+
+      const closeBtn = document.getElementById("modal-close");
+      if (closeBtn) closeBtn.addEventListener("click", closeBookModal);
+
+      const modal = document.getElementById("book-modal");
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeBookModal();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeBookModal();
+      });
+    });
+  </script>
+</body>
+</html>

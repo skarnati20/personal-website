@@ -1,0 +1,155 @@
+[
+  {
+    "id": "biggest-game-in-town",
+    "title": "The Biggest Game in Town",
+    "author": "Al Alvarez",
+    "status": "next_up",
+    "date": "",
+    "cover": "images/reading/biggest-game-in-town.jpg",
+    "description": ""
+  },
+  {
+    "id": "rise-and-fall-american-growth",
+    "title": "The Rise and Fall of American Growth",
+    "author": "Robert J. Gordon",
+    "status": "next_up",
+    "date": "",
+    "cover": "images/reading/rise-and-fall-american-growth.jpg",
+    "description": ""
+  },
+  {
+    "id": "childe-harold",
+    "title": "Child Harold’s Pilgrimage",
+    "author": "Lord Byron",
+    "status": "next_up",
+    "date": "",
+    "cover": "images/reading/childe-harold.jpg",
+    "description": ""
+  },
+  {
+    "id": "ben-franklin",
+    "title": "The Autobiography of Benjamin Franklin",
+    "author": "Benjamin Franklin",
+    "status": "currently_reading",
+    "date": "Started November 2026",
+    "cover": "images/reading/ben-franklin.jpg",
+    "description": ""
+  },
+  {
+    "id": "da-vinci",
+    "title": "Da Vinci",
+    "author": "Walter Isaacson",
+    "status": "currently_reading",
+    "date": "Started November 2026",
+    "cover": "images/reading/da-vinci.jpg",
+    "description": ""
+  },
+  {
+    "id": "american-pastoral",
+    "title": "American Pastoral",
+    "author": "Philip Roth",
+    "status": "currently_reading",
+    "date": "Started November 2026",
+    "cover": "images/reading/american-pastoral.jpg",
+    "description": ""
+  },
+  {
+    "id": "madame-bovary",
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "status": "currently_reading",
+    "date": "Started October 2026",
+    "cover": "images/reading/madame-bovary.jpg",
+    "description": ""
+  },
+  {
+    "id": "bloom-poems",
+    "title": "Harold Bloom’s Best English Language Poems",
+    "author": "Harold Bloom",
+    "status": "currently_reading",
+    "date": "Started Feb 2026",
+    "cover": "images/reading/bloom-poems.jpg",
+    "description": ""
+  },
+  {
+    "id": "learned-optimism",
+    "title": "Learned Optimism",
+    "author": "Martin E. P. Seligman",
+    "status": "read",
+    "date": "October 2026",
+    "cover": "images/reading/learned-optimism.jpg",
+    "description": ""
+  },
+  {
+    "id": "worth-the-risk",
+    "title": "Worth The Risk",
+    "author": "Allison Schrager",
+    "status": "read",
+    "date": "October 2026",
+    "cover": "images/reading/worth-the-risk.jpg",
+    "description": ""
+  },
+  {
+    "id": "revolutionary-road",
+    "title": "Revolutionary Road",
+    "author": "Richard Yates",
+    "status": "read",
+    "date": "October 2026",
+    "cover": "images/reading/revolutionary-road.jpg",
+    "description": ""
+  },
+  {
+    "id": "man-without-qualities",
+    "title": "The Man Without Qualities",
+    "author": "Robert Musil",
+    "status": "read",
+    "date": "June 2026",
+    "cover": "images/reading/man-without-qualities.jpg",
+    "description": ""
+  },
+  {
+    "id": "stoner",
+    "title": "Stoner",
+    "author": "John Williams",
+    "status": "read",
+    "date": "May 2026",
+    "cover": "images/reading/stoner.jpg",
+    "description": ""
+  },
+  {
+    "id": "brave-new-world",
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "status": "read",
+    "date": "Jan 2026",
+    "cover": "images/reading/brave-new-world.jpg",
+    "description": ""
+  },
+  {
+    "id": "niccomachean-ethics",
+    "title": "Niccomachean Ethics",
+    "author": "Aristotle",
+    "status": "read",
+    "date": "November 2025",
+    "cover": "images/reading/niccomachean-ethics.jpg",
+    "description": ""
+  },
+  {
+    "id": "paterson",
+    "title": "Paterson",
+    "author": "William Carlos Williams",
+    "status": "read",
+    "date": "November 2025",
+    "cover": "images/reading/paterson.jpg",
+    "description": ""
+  },
+  {
+    "id": "the-moviegoer",
+    "title": "The Moviegoer",
+    "author": "Walker Percy",
+    "status": "read",
+    "date": "June 2025",
+    "cover": "images/reading/the-moviegoer.jpg",
+    "description": ""
+  }
+]

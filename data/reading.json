@@ -27,6 +27,15 @@
     "description": ""
   },
   {
+    "id": "the-royal-game",
+    "title": "The Royal Game",
+    "author": "Stefan Zweig",
+    "status": "currently_reading",
+    "date": "",
+    "cover": "images/reading/the-royal-game.jpg",
+    "description": ""
+  },
+  {
     "id": "ben-franklin",
     "title": "The Autobiography of Benjamin Franklin",
     "author": "Benjamin Franklin",
@@ -69,6 +78,24 @@
     "status": "currently_reading",
     "date": "Started Feb 2026",
     "cover": "images/reading/bloom-poems.jpg",
+    "description": ""
+  },
+  {
+    "id": "alienation-and-acceleration",
+    "title": "Alienation and Acceleration",
+    "author": "Hartmut Rosa",
+    "status": "read",
+    "date": "December 2026",
+    "cover": "images/reading/alienation-and-acceleration.jpg",
+    "description": ""
+  },
+  {
+    "id": "uncontrollability-of-the-world",
+    "title": "The Uncontrollability of the World",
+    "author": "Hartmut Rosa",
+    "status": "read",
+    "date": "December 2026",
+    "cover": "images/reading/uncontrollability-of-the-world.jpg",
     "description": ""
   },
   {

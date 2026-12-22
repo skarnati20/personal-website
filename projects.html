@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Sai Karnati</title>
   <meta name="description" content="Software projects, compilers, and tools by Sai Karnati.">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
   <script src="js/site.js"></script>
+  <script src="data/projects.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,7 +29,7 @@
   <main class="container">
     <div id="projects-stream" class="projects-stream">
       <!-- 1. Apprentice -->
-      <div class="project-entry">
+      <div class="project-entry" id="project-apprentice">
         <div class="project-head">
           <span class="project-name">
             <a href="https://github.com/skarnati20/apprentice" target="_blank" rel="noopener noreferrer">Apprentice</a>
@@ -42,7 +43,7 @@
       </div>
 
       <!-- 2. Harold. -->
-      <div class="project-entry">
+      <div class="project-entry" id="project-harold">
         <div class="project-head">
           <span class="project-name">
             <a href="https://apps.apple.com/us/app/harold/id6762239740" target="_blank" rel="noopener noreferrer">Harold.</a>
@@ -56,7 +57,7 @@
       </div>
 
       <!-- 3. Docs Reference -->
-      <div class="project-entry">
+      <div class="project-entry" id="project-docs-reference">
         <div class="project-head">
           <span class="project-name">
             <a href="https://github.com/skarnati20/docs-reference" target="_blank" rel="noopener noreferrer">Docs Reference</a>
@@ -80,12 +81,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".project-badge").forEach(badge => {
-        badge.addEventListener("click", () => {
-          const entry = badge.closest(".project-entry");
-          entry.classList.toggle("expanded");
-        });
-      });
+      loadProjectsStream("projects-stream");
     });
   </script>
 </body>
